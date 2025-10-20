@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import Image from "next/image"
+import { motion } from "framer-motion"
 
 export function HeroSection() {
   return (
@@ -9,7 +11,7 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left: Copy */}
-          <div>
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-foreground">
               우리의 가족을 위한 가장 순수한 약속, 오가닉 멍냥
             </h1>
@@ -22,14 +24,21 @@ export function HeroSection() {
                 사전예약 알림받기
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: 16:9 media placeholder */}
-          <div className="relative w-full">
-            <div className="aspect-video w-full rounded-xl border bg-muted/30 flex items-center justify-center">
-              <span className="text-muted-foreground">제품 이미지 (16:9)</span>
+          <motion.div className="relative w-full" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}>
+            <div className="aspect-video w-full overflow-hidden rounded-xl border bg-muted/30">
+              <Image
+                src="https://images.unsplash.com/photo-1596495578065-8a229e76b6cb?q=80&w=1600&auto=format&fit=crop"
+                alt="오가닉 멍냥 반려동물 간식"
+                width={1600}
+                height={900}
+                className="h-full w-full object-cover"
+                priority
+              />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
